@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age Calculator – Find Your Exact Age Online</title>
+<meta name="description" content="Find out exactly how old you are, in years, months, weeks and days. See which weekday you were born on and count down to your next birthday.">
+<link rel="canonical" href="https://www.your-domain.com/age-calculator.html">
+<meta property="og:title" content="Age Calculator – Find Your Exact Age Online">
+<meta property="og:description" content="Find out exactly how old you are, in years, months, weeks and days. See which weekday you were born on and count down to your next birthday.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233b5bfd%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2312c2a0%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M32%2016v32M16%2032h32%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ToolKhana — shared styles */
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --surface2:#f8faff; --text:#0f1b3d; --muted:#5d6b8a; --line:#e2e7f1;
+  --brand:#3b5bfd; --brand2:#12c2a0; --navy:#0f1b3d;
+  --accent:#3b5bfd; --accent2:#7c4dff; --accent-soft:#eef1ff;
+  --ok:#12b886; --warn:#f59f00; --bad:#f03e3e;
+  --radius:20px; --shadow:0 1px 2px rgba(15,27,61,.04),0 10px 30px rgba(15,27,61,.07);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1020; --surface:#121a31; --surface2:#0f162b; --text:#eaf0ff; --muted:#97a3c2; --line:#222c48;
+    --accent-soft:rgba(124,140,255,.12); --shadow:0 0 0 1px rgba(255,255,255,.02);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1020; --surface:#121a31; --surface2:#0f162b; --text:#eaf0ff; --muted:#97a3c2; --line:#222c48;
+  --accent-soft:rgba(124,140,255,.12); --shadow:0 0 0 1px rgba(255,255,255,.02);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.3px}
+.logo-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;box-shadow:0 6px 16px rgba(59,91,253,.35)}
+.logo b{color:var(--brand)}
+.menu{display:flex;align-items:center;gap:6px}
+.menu a{padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted)}
+.menu a:hover,.menu a.on{color:var(--text);background:var(--accent-soft)}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer}
+.burger{display:none}
+@media(max-width:760px){
+  .burger{display:grid}
+  .menu{position:absolute;top:66px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 16px;display:none}
+  .menu.open{display:flex}
+}
+
+/* ---------- Hero (home) ---------- */
+.home-hero{position:relative;overflow:hidden;padding:56px 0 40px}
+.home-hero .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+@media(max-width:860px){.home-hero .grid2{grid-template-columns:1fr}.hero-art{max-width:360px;margin:0 auto}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--accent-soft);color:var(--brand);font-size:13px;font-weight:700}
+.home-hero h1{font-size:clamp(32px,5.4vw,56px);line-height:1.08;letter-spacing:-1.5px;margin:16px 0 14px}
+.grad{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-hero p.lead{font-size:17px;color:var(--muted);max-width:520px}
+.search{margin-top:24px;max-width:480px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 16px;box-shadow:var(--shadow)}
+.search input{flex:1;border:0;background:transparent;font:inherit;font-size:15px;color:var(--text);outline:none;padding:10px 0}
+.search span{padding:10px 16px;border-radius:12px;background:var(--navy);color:#fff;font-size:14px;font-weight:700}
+.trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;font-size:13px;color:var(--muted);font-weight:600}
+.trust i{font-style:normal;color:var(--ok);margin-right:4px}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;z-index:-1}
+
+/* ---------- Tool cards ---------- */
+.section-title{display:flex;align-items:end;justify-content:space-between;margin:34px 0 16px}
+.section-title h2{font-size:24px;letter-spacing:-.5px}
+.section-title p{color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:var(--c1)}
+.card::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:var(--c1);opacity:.08}
+.card .tico{margin-bottom:16px}
+.card h3{font-size:17px;letter-spacing:-.2px}
+.card p{font-size:14px;color:var(--muted);margin-top:4px}
+.card .go{margin-top:14px;font-size:13px;font-weight:700;color:var(--c1)}
+.tico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 8px 18px color-mix(in srgb,var(--c1) 35%,transparent)}
+.tico svg{width:26px;height:26px}
+
+/* ---------- Tool hero (details on top) ---------- */
+.tool-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;padding:34px 0 80px}
+.tool-hero::before,.tool-hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
+.tool-hero::before{width:340px;height:340px;right:-80px;top:-120px}
+.tool-hero::after{width:200px;height:200px;right:180px;bottom:-110px}
+.crumbs{font-size:13px;opacity:.85;margin-bottom:18px}
+.crumbs a:hover{text-decoration:underline}
+.th-grid{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;position:relative;z-index:1}
+.th-icon{width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;backdrop-filter:blur(6px)}
+.th-icon svg{width:44px;height:44px}
+.tool-hero h1{font-size:clamp(26px,4.4vw,40px);letter-spacing:-1px;line-height:1.15}
+.tool-hero p{opacity:.92;margin-top:6px;max-width:640px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.18)}
+@media(max-width:560px){.th-grid{grid-template-columns:1fr}.th-icon{width:64px;height:64px;border-radius:18px}.th-icon svg{width:34px;height:34px}}
+
+/* ---------- Tool layout ---------- */
+.tool-main{margin-top:-52px;position:relative;z-index:2}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:none}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.panel + .panel{margin-top:18px}
+.panel h2{font-size:20px;letter-spacing:-.3px;margin-bottom:12px}
+.field{margin-top:14px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.input,select.input,textarea.input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);color:var(--text);font:inherit;font-size:15px;outline:none;transition:border-color .15s}
+.input:focus{border-color:var(--c1)}
+textarea.input{min-height:200px;resize:vertical;line-height:1.6}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 10px 22px color-mix(in srgb,var(--c1) 30%,transparent);transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--surface2);color:var(--text);border:1.5px solid var(--line);box-shadow:none}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:13px;padding:8px 14px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.swap{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);color:var(--text);cursor:pointer;font-size:18px}
+
+/* ---------- Results ---------- */
+.result{margin-top:20px;border-radius:18px;padding:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 10%,var(--surface)),color-mix(in srgb,var(--c2) 10%,var(--surface)));border:1px solid color-mix(in srgb,var(--c1) 22%,var(--line));display:none;animation:pop .3s ease}
+.result.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.r-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.r-big{font-size:clamp(28px,6vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.15;margin-top:4px;color:var(--c1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:22px;letter-spacing:-.5px}
+.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.mini{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.mini h3{font-size:15px;margin-bottom:10px}
+.mini .ans{margin-top:10px;font-weight:800;color:var(--c1);font-size:18px;min-height:27px}
+.inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.inline .input{flex:1;min-width:90px}
+.inline em{font-style:normal;color:var(--muted);font-weight:700;font-size:14px}
+
+/* BMI gauge */
+.gauge{margin-top:18px}
+.gauge-bar{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,#4dabf7 0 22%,#12b886 22% 52%,#f59f00 52% 72%,#f03e3e 72%)}
+.gauge-pin{position:absolute;top:-7px;width:28px;height:28px;border-radius:50%;background:var(--surface);border:4px solid var(--text);transform:translateX(-50%);transition:left .5s cubic-bezier(.2,.8,.2,1)}
+.gauge-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:700;margin-top:8px}
+
+/* Password */
+.pw-box{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:14px 14px 14px 18px}
+.pw-text{flex:1;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(16px,3.6vw,22px);word-break:break-all;font-weight:600}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;width:0;border-radius:99px;transition:width .3s,background .3s}
+.range{width:100%;accent-color:var(--c1)}
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+.toggle input{width:20px;height:20px;accent-color:var(--c1)}
+
+/* ---------- Content ---------- */
+.content h2{font-size:20px;margin:6px 0 10px}
+.content h3{font-size:16px;margin:16px 0 6px}
+.content p,.content li{color:var(--muted);font-size:15px}
+.content ul{padding-left:20px}
+.steps{counter-reset:s;list-style:none;padding:0!important;display:grid;gap:12px;margin-top:8px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:9px;background:var(--accent-soft);color:var(--c1);font-weight:800;display:grid;place-items:center;font-size:14px}
+details{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;background:var(--surface2)}
+summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--c1);font-weight:800}
+details[open] summary::after{content:"–"}
+details p{margin-top:8px}
+
+/* Sidebar */
+.sidebar{position:sticky;top:86px;display:grid;gap:16px}
+.side-list a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;font-weight:600;font-size:14px}
+.side-list a:hover{background:var(--surface2)}
+.side-list .tico{width:36px;height:36px;border-radius:10px;box-shadow:none}
+.side-list .tico svg{width:18px;height:18px}
+
+/* Ads */
+.ad-slot{display:grid;place-items:center;border:1.5px dashed var(--line);border-radius:16px;background:var(--surface2);color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin:20px 0}
+.ad-slot.banner{min-height:110px}
+.ad-slot.square{min-height:260px;margin:0}
+
+/* Plain pages */
+.page-hero{padding:46px 0 20px}
+.page-hero h1{font-size:clamp(28px,4.6vw,42px);letter-spacing:-1px}
+.page-hero p{color:var(--muted);margin-top:6px}
+
+/* Footer */
+.site-footer{margin-top:56px;background:var(--navy);color:#c9d3ee}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px;padding:40px 16px 26px}
+@media(max-width:720px){.foot-grid{grid-template-columns:1fr}}
+.site-footer h4{color:#fff;font-size:14px;margin-bottom:10px}
+.site-footer a{display:block;font-size:14px;padding:3px 0;color:#c9d3ee}
+.site-footer a:hover{color:#fff}
+.site-footer .logo{color:#fff;margin-bottom:10px}
+.site-footer p{font-size:14px;opacity:.8;max-width:320px}
+.copy{border-top:1px solid rgba(255,255,255,.1);padding:16px;text-align:center;font-size:13px;opacity:.7}
+
+</style>
+<!-- GOOGLE ADSENSE: after approval, paste your AdSense code on the next line (replace XXXXXXXXXXXXXXXX)
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script>
+/* ToolKhana — shared script: theme toggle, mobile menu, helpers */
+(function(){
+  var root=document.documentElement;
+  try{var s=localStorage.getItem('tk-theme');if(s)root.dataset.theme=s}catch(e){}
+  document.addEventListener('DOMContentLoaded',function(){
+    var t=document.getElementById('themeBtn');
+    if(t)t.addEventListener('click',function(){
+      var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+      var n=dark?'light':'dark';root.dataset.theme=n;
+      try{localStorage.setItem('tk-theme',n)}catch(e){}
+    });
+    var b=document.getElementById('burger'),m=document.getElementById('menu');
+    if(b&&m)b.addEventListener('click',function(){m.classList.toggle('open')});
+  });
+})();
+function $(id){return document.getElementById(id)}
+function fmt(n,d){if(!isFinite(n))return '—';return Number(n.toFixed(d==null?2:d)).toLocaleString('en-US')}
+function showResult(id,html){var r=$(id);r.innerHTML=html;r.classList.remove('show');void r.offsetWidth;r.classList.add('show')}
+
+</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav">
+  <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/><path d="M7 7l10 10" opacity=".55"/></svg></span><span>Tool<b>Khana</b></span></a>
+  <nav class="menu" id="menu">
+    <a href="index.html">All tools</a><a href="age-calculator.html">Age</a><a href="bmi-calculator.html">BMI</a><a href="percentage-calculator.html">Percentage</a><a href="about.html">About</a>
+  </nav>
+  <div style="display:flex;gap:8px">
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="icon-btn burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+
+<main style="--c1:#ff6b6b;--c2:#f06595">
+<section class="tool-hero"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a> / Age Calculator</div>
+  <div class="th-grid">
+    <div class="th-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0"/><path d="M12 12V8"/><path d="M12 3.5c.9 1 1.3 1.8 1.3 2.4a1.3 1.3 0 0 1-2.6 0c0-.6.4-1.4 1.3-2.4z"/></svg></div>
+    <div><h1>Age Calculator</h1><p>Find out exactly how old you are, in years, months, weeks and days. See which weekday you were born on and count down to your next birthday.</p><div class="chips"><span>✓ Exact to the day</span><span>✓ Next birthday countdown</span><span>✓ Leap years handled</span></div></div>
+  </div>
+</div></section>
+
+<div class="wrap tool-main"><div class="layout"><div>
+
+<div class="panel">
+  <h2>Enter your date of birth</h2>
+  <div class="row2">
+    <div class="field"><label for="dob">Date of birth</label><input class="input" type="date" id="dob"></div>
+    <div class="field"><label for="on">Calculate age on</label><input class="input" type="date" id="on"></div>
+  </div>
+  <button class="btn" onclick="calc()">Calculate my age</button>
+  <div class="result" id="res"></div>
+</div>
+<!-- AD SLOT --><div class="ad-slot banner">Advertisement</div>
+<div class="panel content">
+  <h2>About this age calculator</h2><p>Our age calculator counts the full years between your birth date and the date you choose, then the remaining full months, then the remaining days. It accounts for months of different lengths and for leap years, so the result is exact.</p>
+  <h3>How to use it</h3><ol class="steps"><li><span>Pick your date of birth.</span></li><li><span>Leave the second date as today, or choose any other date.</span></li><li><span>Press <b>Calculate my age</b> to see your age, totals and next birthday.</span></li></ol>
+</div>
+<div class="panel content"><h2>Frequently asked questions</h2><details><summary>Can I find my age on a future date?</summary><p>Yes. Change the second date to any day in the future to see how old you will be.</p></details><details><summary>How are leap years handled?</summary><p>Every day is counted, including 29 February, so the total number of days is exact.</p></details><details><summary>Is my date of birth saved?</summary><p>No. The calculation runs in your browser and nothing is sent to a server.</p></details></div>
+<!-- AD SLOT --><div class="ad-slot banner">Advertisement</div>
+<div class="section-title"><h2>Related tools</h2></div>
+<div class="cards"><a class="card" style="--c1:#4c6ef5;--c2:#7950f2" href="percentage-calculator.html"><div class="tico" style="--c1:#4c6ef5;--c2:#7950f2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></div><h3>Percentage Calculator</h3><p>Percent of a number, ratios and % change.</p><div class="go">Open tool →</div></a><a class="card" style="--c1:#12b886;--c2:#0ca678" href="bmi-calculator.html"><div class="tico" style="--c1:#12b886;--c2:#0ca678"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 10a6 6 0 0 1 9 0"/><path d="M12 10l1.8-2.2"/><path d="M8 16h8"/></svg></div><h3>BMI Calculator</h3><p>Check your body mass index and healthy range.</p><div class="go">Open tool →</div></a><a class="card" style="--c1:#0b7285;--c2:#15aabf" href="zakat-calculator.html"><div class="tico" style="--c1:#0b7285;--c2:#15aabf"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M16.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><h3>Zakat Calculator</h3><p>Estimate zakat on your wealth at 2.5%.</p><div class="go">Open tool →</div></a></div>
+</div>
+<aside class="sidebar"><!-- AD SLOT --><div class="ad-slot square">Advertisement</div>
+  <div class="panel side-list"><h2 style="font-size:16px">More free tools</h2><a href="percentage-calculator.html"><div class="tico" style="--c1:#4c6ef5;--c2:#7950f2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></div>Percentage Calculator</a><a href="bmi-calculator.html"><div class="tico" style="--c1:#12b886;--c2:#0ca678"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 10a6 6 0 0 1 9 0"/><path d="M12 10l1.8-2.2"/><path d="M8 16h8"/></svg></div>BMI Calculator</a><a href="zakat-calculator.html"><div class="tico" style="--c1:#0b7285;--c2:#15aabf"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M16.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div>Zakat Calculator</a><a href="unit-converter.html"><div class="tico" style="--c1:#f76707;--c2:#fab005"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2"/><path d="M10 10l1.5 1.5"/><path d="M13 7l2 2"/></svg></div>Unit Converter</a><a href="word-counter.html"><div class="tico" style="--c1:#1c7ed6;--c2:#22b8cf"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></div>Word Counter</a><a href="password-generator.html"><div class="tico" style="--c1:#7048e8;--c2:#ae3ec9"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg></div>Password Generator</a></div></aside>
+</div></div>
+</main>
+<script>
+$('on').valueAsDate=new Date();
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function calc(){
+  var b=$('dob').value,o=$('on').value;
+  if(!b||!o)return showResult('res','<b>Please choose your date of birth.</b>');
+  var d1=new Date(b+'T00:00'),d2=new Date(o+'T00:00');
+  if(d2<d1)return showResult('res','<b>The second date must be after your date of birth.</b>');
+  var y=d2.getFullYear()-d1.getFullYear(),m=d2.getMonth()-d1.getMonth(),d=d2.getDate()-d1.getDate();
+  if(d<0){m--;d+=new Date(d2.getFullYear(),d2.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  var days=Math.round((d2-d1)/864e5);
+  var nb=new Date(d2.getFullYear(),d1.getMonth(),d1.getDate());if(nb<=d2)nb.setFullYear(nb.getFullYear()+1);
+  var left=Math.round((nb-d2)/864e5);
+  showResult('res','<div class="r-label">Your age</div><div class="r-big">'+y+' years, '+m+' months, '+d+' days</div>'+
+   '<div class="stats"><div class="stat"><b>'+fmt(y*12+m,0)+'</b><span>months</span></div><div class="stat"><b>'+fmt(Math.floor(days/7),0)+'</b><span>weeks</span></div><div class="stat"><b>'+fmt(days,0)+'</b><span>days</span></div><div class="stat"><b>'+fmt(days*24,0)+'</b><span>hours</span></div></div>'+
+   '<div class="stats"><div class="stat"><b>'+DAYS[d1.getDay()]+'</b><span>day you were born</span></div><div class="stat"><b>'+left+' days</b><span>until next birthday ('+DAYS[nb.getDay()]+')</span></div></div>');
+}</script>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div><a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/><path d="M7 7l10 10" opacity=".55"/></svg></span>ToolKhana</a><p>Free, fast and private online tools. Everything runs in your browser. No sign-up, no tracking of what you type.</p></div>
+    <div><h4>Tools</h4><a href="age-calculator.html">Age Calculator</a><a href="percentage-calculator.html">Percentage Calculator</a><a href="bmi-calculator.html">BMI Calculator</a><a href="zakat-calculator.html">Zakat Calculator</a><a href="unit-converter.html">Unit Converter</a><a href="word-counter.html">Word Counter</a><a href="password-generator.html">Password Generator</a></div>
+    <div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
+  </div>
+  <div class="copy">© 2026 ToolKhana. All rights reserved.</div>
+</footer>
+</body></html>
